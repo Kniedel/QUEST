@@ -1,104 +1,288 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>FORTNITE</title>
+    <title>Die verlorene Mine</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
+    <div class="cave-background">
+        <div class="torch torch-left"></div>
+        <div class="torch torch-right"></div>
+    </div>
+
     <header class="topbar">
-        <div class="logo">THE LOST EXPEDITION</div>
-        <div class="status">● EXPEDITION ACTIVE</div>
+        <div class="brand">
+            <span class="brand-icon">⛏</span>
+            <span>EXPEDITION 07</span>
+        </div>
+
+        <div class="top-status">
+            <span class="status-dot"></span>
+            EXPEDITION LÄUFT
+        </div>
     </header>
+
+
+    <!-- =========================
+         STARTSEITE
+    ========================== -->
 
     <main>
 
-        <section class="hero">
-            <p class="eyebrow">A JOURNEY INTO THE UNKNOWN</p>
+        <section id="home" class="screen home-screen">
 
-            <h1>THE LOST<br><span>EXPEDITION</span></h1>
+            <div class="home-content">
 
-            <p class="intro">
-                Tief unter der Erde wartet ein Geheimnis.
-                Sieben Prüfungen trennen dich von deinem Ziel.
-            </p>
+                <div class="small-label">
+                    EINTRITT AUF EIGENE GEFAHR
+                </div>
 
-            <button id="startButton" class="main-button">
-                DIE POMMES FRITTIEREN (START) →
-            </button>
+                <div class="main-symbol">⛏</div>
+
+                <h1>
+                    DIE VERLORENE
+                    <span>MINE</span>
+                </h1>
+
+                <p class="home-description">
+                    Tief unter der Erde wurde ein vergessenes
+                    Tunnelsystem entdeckt.
+
+                    Sieben Prüfungen warten auf dich.
+                    Nur wer sie besteht, erreicht das Ende
+                    der Expedition.
+                </p>
+
+                <div class="warning">
+                    ⚠ Achtung: Einsturzgefahr. Und möglicherweise Spinnen.
+                </div>
+
+                <button id="startButton" class="gold-button">
+                    EXPEDITION BEGINNEN
+                    <span>→</span>
+                </button>
+
+                <p class="small-note">
+                    Keine Sorge. Die Versicherung deckt das nicht ab.
+                </p>
+
+            </div>
+
+            <div class="home-decoration">
+                <span>✦</span>
+                <span>◆</span>
+                <span>✦</span>
+            </div>
+
         </section>
 
-        <section id="game" class="game hidden">
 
-            <div class="progress-info">
-                <span id="levelLabel">STATION 01 / 07</span>
-                <span id="progressLabel">0 % ABGESCHLOSSEN</span>
+        <!-- =========================
+             EXPEDITIONSKARTE
+        ========================== -->
+
+        <section id="mapScreen" class="screen hidden">
+
+            <div class="section-heading">
+                <p class="small-label">UNTERIRDISCHES TUNNELSYSTEM</p>
+
+                <h2>Expeditionskarte</h2>
+
+                <p>
+                    Sieben Stationen. Ein Ziel.
+                    Versuche, nicht unterwegs verloren zu gehen.
+                </p>
             </div>
 
-            <div class="progress-bar">
-                <div id="progressFill"></div>
+            <div class="map-card">
+
+                <div class="map-header">
+                    <span>DEIN FORTSCHRITT</span>
+                    <span id="mapProgressText">0 / 7</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressFill"></div>
+                </div>
+
+                <div id="stationList" class="station-list"></div>
+
             </div>
 
-            <div class="mission-card">
+            <p class="map-footer">
+                Jede Tür bleibt verschlossen, bis die vorherige geöffnet wurde.
+            </p>
 
-                <p id="category" class="eyebrow"></p>
+        </section>
+
+
+        <!-- =========================
+             RÄTSELSEITE
+        ========================== -->
+
+        <section id="riddleScreen" class="screen hidden">
+
+            <div class="riddle-top">
+
+                <button id="mapButton" class="back-button">
+                    ← ZUR KARTE
+                </button>
+
+                <span id="stationNumber" class="station-number">
+                    STATION 01 / 07
+                </span>
+
+            </div>
+
+            <div class="riddle-card">
+
+                <div class="riddle-decoration">✦</div>
+
+                <p id="riddleCategory" class="small-label">
+                    GEHEIMNISVOLLE STEINTAFEL
+                </p>
 
                 <h2 id="riddleTitle"></h2>
 
-                <div id="riddleDescription"></div>
+                <div id="riddleDescription"
+                     class="riddle-description"></div>
 
-                <div id="riddleContent"></div>
+                <div id="riddleContent"
+                     class="riddle-content"></div>
 
-                <div class="answer-area">
+                <div class="answer-section">
+
+                    <label for="answerInput">
+                        DEINE LÖSUNG
+                    </label>
+
                     <input
                         id="answerInput"
                         type="text"
-                        placeholder="Deine Antwort..."
+                        placeholder="Antwort eingeben..."
                         autocomplete="off"
+                        spellcheck="false"
                     >
 
-                    <button id="checkButton" class="main-button">
-                        ANTWORT PRÜFEN
+                    <button id="checkButton" class="gold-button">
+                        ANTWORT ÜBERPRÜFEN
+                        →
                     </button>
 
-                    <p id="feedback"></p>
+                    <p id="feedback" aria-live="polite"></p>
+
                 </div>
 
-                <div class="hint-area">
+                <div class="hint-section">
+
+                    <div class="hint-heading">
+                        <span>💡 HILFESTELLUNGEN</span>
+                        <span id="hintCounter">0 / 3</span>
+                    </div>
+
+                    <p class="hint-intro">
+                        Wenn du wirklich nicht weiterkommst ...
+                    </p>
+
                     <button id="hintButton" class="hint-button">
-                        HINWEIS ANFORDERN
+                        HINWEIS ANZEIGEN
                     </button>
 
-                    <p id="hintText"></p>
+                    <div id="hintList"></div>
+
                 </div>
 
             </div>
 
         </section>
 
-<section id="final" class="final hidden">
-            <p class="eyebrow">EXPEDITION COMPLETED</p>
-            <h2>GGWP!</h2>
-            <p>Alle 6..nein 7! Rätsel gelöst</p>
-            <p>Last one standing</p>
-            <a href="https://store.steampowered.com/account/registerkey"
-               class="main-button">
-                ZUM LETZTEN ZIEL →
-            </a>
+
+        <!-- =========================
+             FINALE
+        ========================== -->
+
+        <section id="finalScreen" class="screen hidden">
+
+            <div class="final-card">
+
+                <div class="final-treasure">🏆</div>
+
+                <p class="small-label">
+                    EXPEDITION ABGESCHLOSSEN
+                </p>
+
+                <h2>GGWP!</h2>
+
+                <p class="final-subtitle">
+                    LAST ONE STANDING.
+                </p>
+
+                <div class="final-divider"></div>
+
+                <h3>Du hast es tatsächlich geschafft.</h3>
+
+                <p>
+                    Alle sieben Rätsel wurden gelöst.
+                    Die Mine hat ihre Geheimnisse preisgegeben.
+                </p>
+
+                <p class="final-joke">
+                    Und du bist nicht einmal in eine Falle gelaufen.
+                    Zumindest hoffen wir das.
+                </p>
+
+                <div class="gift-reveal">
+
+                    <span class="gift-icon">🎁</span>
+
+                    <h3>Deine Belohnung</h3>
+
+                    <p id="giftMessage">
+                        Hier wartet deine Überraschung.
+                    </p>
+
+                    <button id="revealButton" class="gold-button">
+                        ÜBERRASCHUNG ANSEHEN
+                        →
+                    </button>
+
+                    <div id="giftContent" class="hidden gift-content">
+                        <h3>GLÜCKWUNSCH!</h3>
+                        <p>
+                            Du hast das Geheimnis der Mine gelüftet.
+                            Hier kommt deine Überraschung!
+                        </p>
+                    </div>
+
+                </div>
+
+                <button id="resetButton" class="reset-button">
+                    EXPEDITION NEU STARTEN
+                </button>
+
+            </div>
+
         </section>
 
     </main>
 
+
     <footer>
-        <p>THE LOST EXPEDITION · CLASSIFIED UNDERGROUND ARCHIVE</p>
+        <span>⛏</span>
+        DIE VERLORENE MINE
+        <span>✦</span>
     </footer>
+
 
     <script src="script.js"></script>
 
 </body>
 </html>
+
