@@ -50,7 +50,7 @@ const riddles = [
             "Finde die nächste Zahl.",
 
         content:
-            "2  –  6  –  15  –  31  –  56  –  ?",
+            "2 – 6 – 15 – 31 – 56 – ?",
 
         answers: [
             "92"
@@ -108,8 +108,7 @@ const riddles = [
             "Nora · Emil · Jule · Tarek\n\n" +
             "GEGENSTÄNDE:\n" +
             "Seil · Fackel · Karte · Schlüssel\n\n" +
-            "Keiner der Hinweise verrät dir direkt, wer den Schlüssel besitzt.\n\n" +
-            "Wer trägt ihn?",
+            "Wer trägt den Schlüssel?",
 
         content:
             "1. Nora hat weder die Karte noch den Schlüssel.\n\n" +
@@ -161,28 +160,27 @@ const riddles = [
 
     {
         title: "Die vergessene Karte",
-        category: "Höhleneingang 06 · Spaltentransposition",
+        category: "Höhleneingang 06 · Spaltenrätsel",
 
         description:
-            "Du findest eine alte Karte. Darauf befindet sich eine verschlüsselte Nachricht.\n\n" +
-            "Diesmal wurden die Buchstaben nicht verändert. Sie wurden lediglich anders angeordnet.\n\n" +
-            "Auf der Karte steht das Schlüsselwort MINE. Die Nachricht wurde ursprünglich zeilenweise in vier Spalten geschrieben. Anschließend wurden die Spalten anhand des Schlüsselworts alphabetisch sortiert und nacheinander ausgelesen.\n\n" +
-            "Du musst die ursprüngliche Reihenfolge der Spalten wiederherstellen und die Nachricht erneut zeilenweise lesen.\n\n" +
-            "Die Nachricht enthält keine Leerzeichen. Setze sie am Ende sinnvoll zusammen.",
+            "Auf einer alten Karte findest du eine verschlüsselte Nachricht. Die Buchstaben wurden nicht verändert, sondern nur vertauscht.\n\n" +
+            "Das Schlüsselwort lautet MINE. Schreibe es über vier Spalten und sortiere seine Buchstaben alphabetisch. Die Spalten werden dabei mitverschoben.\n\n" +
+            "Die verschlüsselte Nachricht wurde in dieser alphabetischen Reihenfolge spaltenweise ausgelesen. Stelle die ursprüngliche Reihenfolge wieder her und lies die Nachricht zeilenweise.\n\n" +
+            "Das letzte X dient nur als Füllbuchstabe.",
 
         content:
             "SCHLÜSSELWORT: MINE\n\n" +
             "VERSCHLÜSSELTE NACHRICHT:\n\n" +
-            "DNAIDCHFESCNEHT",
+            "DNAXIDCHFESCNEHT",
 
         answers: [
             "FINDE DEN SCHACHT"
         ],
 
         hints: [
-            "Sortiere die Buchstaben des Schlüsselworts alphabetisch. Die Reihenfolge lautet E, I, M, N. Die verschlüsselte Nachricht wurde in dieser Reihenfolge ausgelesen.",
-            "Die vier Spalten haben unterschiedlich viele Buchstaben: 3, 4, 4 und 4. Teile die Nachricht zuerst in diese vier Spalten auf. Danach ordnest du die Spalten wieder nach M, I, N, E an.",
-            "Die vier ursprünglichen Spalten lauten FESC, IDCH, NEHT und DNA. Lies die Buchstaben zeilenweise von links nach rechts. Es entsteht FINDEDENSCHACHT."
+            "Sortiere MINE alphabetisch: E, I, M, N. Die ursprünglichen Spalten stehen also in der Reihenfolge 4, 2, 1, 3.",
+            "Teile die Nachricht in vier Spalten auf. Die erste Gruppe gehört zur alphabetisch ersten Spalte, also E. Danach folgen I, M und N. Ordne sie anschließend wieder in die ursprüngliche Reihenfolge M, I, N, E.",
+            "Die ursprünglichen Spalten lauten FESC, IDCH, NEHT und DNAX. Lies sie zeilenweise. Das letzte X kannst du weglassen."
         ]
     },
 
@@ -198,8 +196,7 @@ const riddles = [
             "Ein letztes Rätsel trennt dich von deinem Ziel.\n\n" +
             "Auf der Tür steht eine Zahlenfolge. Jeder Zahl ist ein Buchstabe des Alphabets zugeordnet.\n\n" +
             "A = 1, B = 2, C = 3 und so weiter bis Z = 26.\n\n" +
-            "Die Schrägstriche trennen die einzelnen Wörter.\n\n" +
-            "Entschlüssele die letzte Anweisung.",
+            "Die Zahlen sind durch Bindestriche getrennt. Entschlüssele die letzte Anweisung.",
 
         content:
             "4 – 18 – 5 – 8 – 5\n\n" +
@@ -214,7 +211,7 @@ const riddles = [
         hints: [
             "Die Zahlen stehen für Buchstabenpositionen im Alphabet.",
             "Die erste Zahl ist 4. Der vierte Buchstabe ist D.",
-            "Die drei Wörter lauten DREHE, DEN und SCHLÜSSEL. Die letzte Anweisung lautet: DREHE DEN SCHLÜSSEL."
+            "Die letzte Anweisung lautet: DREHE DEN SCHLÜSSEL."
         ]
     }
 
@@ -236,7 +233,7 @@ const giftSettings = {
     text:
         "Du hast alle sieben Rätsel gelöst und den Schatz der Mine gefunden.\n\n" +
         "Deine Belohnung? Ein Abenteuer, das jetzt dir gehört.\n\n" +
-        "SPelunky 2 gehört jetzt dir!\n\n" +
+        "SPELUNKY 2 GEHÖRT JETZT DIR!\n\n" +
         "Viel Spaß beim Erkunden, Graben, Sterben und nochmal von vorne anfangen."
 
 };
@@ -706,19 +703,13 @@ function openRiddle(index) {
     const riddle = riddles[currentLevel];
 
 
-    // Bildschirm wechseln
-
     showScreen(riddleScreen);
 
-
-    // Stationsüberschrift
 
     stationNumber.textContent = index === 6
         ? "DIE GROSSE STEINTÜR · 07 / 07"
         : `HÖHLENEINGANG ${String(index + 1).padStart(2, "0")}`;
 
-
-    // Rätseltexte
 
     riddleCategory.textContent = riddle.category;
     riddleTitle.textContent = riddle.title;
@@ -730,21 +721,14 @@ function openRiddle(index) {
         riddle.content;
 
 
-    // Eingabefeld zurücksetzen und freigeben
-
     answerInput.value = "";
     answerInput.disabled = false;
 
     feedback.textContent = "";
     feedback.style.color = "";
 
-
-    // Button bei jeder neuen Station aktivieren.
-
     checkButton.disabled = false;
 
-
-    // Hinweise zurücksetzen
 
     hintList.replaceChildren();
 
@@ -753,8 +737,6 @@ function openRiddle(index) {
     hintButton.disabled = false;
     hintButton.textContent = "HINWEIS ANZEIGEN";
 
-
-    // Morse-Tafel nur bei Station 5 anzeigen
 
     if (index === 4) {
 
@@ -769,16 +751,12 @@ function openRiddle(index) {
     }
 
 
-    // Notizen dieser Station laden
-
     notesInput.value =
         notesData[currentLevel] || "";
 
     notesStatus.textContent =
         "Notizen werden gespeichert.";
 
-
-    // Eingabe aktivieren
 
     answerInput.focus();
 
@@ -854,8 +832,6 @@ function checkAnswer() {
         feedback.style.color = "var(--success)";
 
 
-        // Fortschritt nur erhöhen, niemals zurücksetzen.
-
         unlockedLevel = Math.max(
             unlockedLevel,
             currentLevel + 1
@@ -864,13 +840,9 @@ function checkAnswer() {
         saveProgress();
 
 
-        // Antwort während des Übergangs sperren.
-
         answerInput.disabled = true;
         checkButton.disabled = true;
 
-
-        // Kurzer Übergang, anschließend Karte anzeigen.
 
         window.setTimeout(() => {
 
@@ -1067,7 +1039,3 @@ resetButton.addEventListener("click", () => {
 /* ==========================================
    ENDE DER SPIELSTEUERUNG
 ========================================== */
-
-
-
- 
