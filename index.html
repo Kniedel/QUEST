@@ -1,3 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FORTNITE</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="logo">THE LOST EXPEDITION</div>
+        <div class="status">● EXPEDITION ACTIVE</div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p class="eyebrow">A JOURNEY INTO THE UNKNOWN</p>
+
+            <h1>THE LOST<br><span>EXPEDITION</span></h1>
+
+            <p class="intro">
+                Tief unter der Erde wartet ein Geheimnis.
+                Sieben Prüfungen trennen dich von deinem Ziel.
+            </p>
+
+            <button id="startButton" class="main-button">
+                DIE POMMES FRITTIEREN (START) →
+            </button>
+        </section>
+
+        <section id="game" class="game hidden">
+
+            <div class="progress-info">
+                <span id="levelLabel">STATION 01 / 07</span>
+                <span id="progressLabel">0 % ABGESCHLOSSEN</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <div class="mission-card">
+
+                <p id="category" class="eyebrow"></p>
+
+                <h2 id="riddleTitle"></h2>
+
+                <div id="riddleDescription"></div>
+
+                <div id="riddleContent"></div>
+
+                <div class="answer-area">
+                    <input
+                        id="answerInput"
+                        type="text"
+                        placeholder="Deine Antwort..."
+                        autocomplete="off"
+                    >
+
+                    <button id="checkButton" class="main-button">
+                        ANTWORT PRÜFEN
+                    </button>
+
+                    <p id="feedback"></p>
+                </div>
+
+                <div class="hint-area">
+                    <button id="hintButton" class="hint-button">
+                        HINWEIS ANFORDERN
+                    </button>
+
+                    <p id="hintText"></p>
+                </div>
+
+            </div>
+
+        </section>
+
 <section id="final" class="final hidden">
             <p class="eyebrow">EXPEDITION COMPLETED</p>
             <h2>GGWP!</h2>
