@@ -1,9 +1,11 @@
 
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#202522">
 
     <title>Die verlorene Mine</title>
 
@@ -12,99 +14,105 @@
 
 <body>
 
-    <div class="cave-background">
-        <div class="torch torch-left"></div>
-        <div class="torch torch-right"></div>
+    <div class="cave-bg">
+        <div class="rock rock-one"></div>
+        <div class="rock rock-two"></div>
+        <div class="moss moss-one"></div>
+        <div class="moss moss-two"></div>
+        <div class="torch-glow"></div>
     </div>
 
     <header class="topbar">
         <div class="brand">
-            <span class="brand-icon">⛏</span>
-            <span>EXPEDITION 07</span>
+            <span class="pickaxe">⛏</span>
+            <span>DIE VERLORENE MINE</span>
         </div>
 
         <div class="top-status">
             <span class="status-dot"></span>
-            EXPEDITION LÄUFT
+            EXPEDITION AKTIV
         </div>
     </header>
 
 
-    <!-- =========================
-         STARTSEITE
-    ========================== -->
-
     <main>
+
+        <!-- STARTSEITE -->
 
         <section id="home" class="screen home-screen">
 
+            <div class="entrance-decoration">
+                <span>◆</span>
+                <span>✦</span>
+                <span>◆</span>
+            </div>
+
             <div class="home-content">
 
-                <div class="small-label">
-                    EINTRITT AUF EIGENE GEFAHR
-                </div>
+                <p class="eyebrow">EIN UNBEKANNTER ORT · EINE VERLORENE EXPEDITION</p>
 
-                <div class="main-symbol">⛏</div>
+                <div class="main-icon">⛏</div>
 
                 <h1>
                     DIE VERLORENE
                     <span>MINE</span>
                 </h1>
 
+                <div class="title-line"></div>
+
                 <p class="home-description">
                     Tief unter der Erde wurde ein vergessenes
-                    Tunnelsystem entdeckt.
+                    Höhlensystem entdeckt.
 
-                    Sieben Prüfungen warten auf dich.
-                    Nur wer sie besteht, erreicht das Ende
-                    der Expedition.
+                    Sechs Eingänge führen zu geheimnisvollen
+                    Rätseln. Am Ende wartet eine gewaltige
+                    verschlossene Steintür.
                 </p>
 
                 <div class="warning">
-                    ⚠ Achtung: Einsturzgefahr. Und möglicherweise Spinnen.
+                    ⚠ Vorsicht: Einsturzgefahr. Und irgendwas
+                    bewegt sich da hinten.
                 </div>
 
-                <button id="startButton" class="gold-button">
-                    EXPEDITION BEGINNEN
+                <button id="startButton" class="main-button">
+                    <span>EXPEDITION BEGINNEN</span>
                     <span>→</span>
                 </button>
 
                 <p class="small-note">
-                    Keine Sorge. Die Versicherung deckt das nicht ab.
+                    Für Schäden an der Ausrüstung wird keine Haftung übernommen.
                 </p>
 
             </div>
 
-            <div class="home-decoration">
-                <span>✦</span>
-                <span>◆</span>
-                <span>✦</span>
+            <div class="bottom-decoration">
+                〈 TIEF UNTER DER ERDE 〉
             </div>
 
         </section>
 
 
-        <!-- =========================
-             EXPEDITIONSKARTE
-        ========================== -->
+        <!-- HÖHLENÜBERSICHT -->
 
         <section id="mapScreen" class="screen hidden">
 
             <div class="section-heading">
-                <p class="small-label">UNTERIRDISCHES TUNNELSYSTEM</p>
 
-                <h2>Expeditionskarte</h2>
+                <p class="eyebrow">UNTERIRDISCHES TUNNELSYSTEM</p>
+
+                <h2>Die Höhleneingänge</h2>
 
                 <p>
-                    Sieben Stationen. Ein Ziel.
-                    Versuche, nicht unterwegs verloren zu gehen.
+                    Sechs Eingänge. Sechs Geheimnisse.
+                    Eine letzte Tür.
                 </p>
+
             </div>
 
             <div class="map-card">
 
                 <div class="map-header">
-                    <span>DEIN FORTSCHRITT</span>
+                    <span>FORTSCHRITT DER EXPEDITION</span>
                     <span id="mapProgressText">0 / 7</span>
                 </div>
 
@@ -114,38 +122,43 @@
 
                 <div id="stationList" class="station-list"></div>
 
+                <div class="map-legend">
+                    <span><i class="legend-open"></i> Zugänglich</span>
+                    <span><i class="legend-locked"></i> Verschlossen</span>
+                    <span><i class="legend-done"></i> Abgeschlossen</span>
+                </div>
+
             </div>
 
             <p class="map-footer">
-                Jede Tür bleibt verschlossen, bis die vorherige geöffnet wurde.
+                Die große Steintür lässt sich erst öffnen,
+                wenn alle sechs Höhleneingänge erkundet wurden.
             </p>
 
         </section>
 
 
-        <!-- =========================
-             RÄTSELSEITE
-        ========================== -->
+        <!-- RÄTSELSEITE -->
 
         <section id="riddleScreen" class="screen hidden">
 
             <div class="riddle-top">
 
                 <button id="mapButton" class="back-button">
-                    ← ZUR KARTE
+                    ← ZURÜCK ZU DEN EINGÄNGEN
                 </button>
 
                 <span id="stationNumber" class="station-number">
-                    STATION 01 / 07
+                    HÖHLENEINGANG 01
                 </span>
 
             </div>
 
             <div class="riddle-card">
 
-                <div class="riddle-decoration">✦</div>
+                <div class="card-decoration">✦</div>
 
-                <p id="riddleCategory" class="small-label">
+                <p id="riddleCategory" class="eyebrow">
                     GEHEIMNISVOLLE STEINTAFEL
                 </p>
 
@@ -154,26 +167,28 @@
                 <div id="riddleDescription"
                      class="riddle-description"></div>
 
-                <div id="riddleContent"
-                     class="riddle-content"></div>
+                <div class="content-frame">
+                    <div class="content-label">GEFUNDENE INSCHRIFT</div>
+
+                    <div id="riddleContent"
+                         class="riddle-content"></div>
+                </div>
 
                 <div class="answer-section">
 
-                    <label for="answerInput">
-                        DEINE LÖSUNG
-                    </label>
+                    <label for="answerInput">DEINE LÖSUNG</label>
 
                     <input
                         id="answerInput"
                         type="text"
-                        placeholder="Antwort eingeben..."
+                        placeholder="Antwort eingeben ..."
                         autocomplete="off"
                         spellcheck="false"
                     >
 
-                    <button id="checkButton" class="gold-button">
-                        ANTWORT ÜBERPRÜFEN
-                        →
+                    <button id="checkButton" class="main-button">
+                        <span>ANTWORT ÜBERPRÜFEN</span>
+                        <span>→</span>
                     </button>
 
                     <p id="feedback" aria-live="polite"></p>
@@ -188,7 +203,8 @@
                     </div>
 
                     <p class="hint-intro">
-                        Wenn du wirklich nicht weiterkommst ...
+                        Ein kleiner Denkanstoß schadet nicht.
+                        Angeblich.
                     </p>
 
                     <button id="hintButton" class="hint-button">
@@ -204,61 +220,58 @@
         </section>
 
 
-        <!-- =========================
-             FINALE
-        ========================== -->
+        <!-- FINALE -->
 
         <section id="finalScreen" class="screen hidden">
 
             <div class="final-card">
 
-                <div class="final-treasure">🏆</div>
+                <div class="final-symbol">🏆</div>
 
-                <p class="small-label">
-                    EXPEDITION ABGESCHLOSSEN
-                </p>
+                <p class="eyebrow">EXPEDITION ABGESCHLOSSEN</p>
 
                 <h2>GGWP!</h2>
 
-                <p class="final-subtitle">
-                    LAST ONE STANDING.
-                </p>
+                <p class="final-subtitle">LAST ONE STANDING.</p>
 
-                <div class="final-divider"></div>
+                <div class="title-line"></div>
 
                 <h3>Du hast es tatsächlich geschafft.</h3>
 
                 <p>
-                    Alle sieben Rätsel wurden gelöst.
-                    Die Mine hat ihre Geheimnisse preisgegeben.
+                    Alle sieben Prüfungen wurden bestanden.
+                    Die große Steintür ist geöffnet.
+                    Das Geheimnis der Mine ist gelüftet.
                 </p>
 
                 <p class="final-joke">
-                    Und du bist nicht einmal in eine Falle gelaufen.
-                    Zumindest hoffen wir das.
+                    Und du bist nicht einmal von einem Felsbrocken
+                    getroffen worden. Respekt.
                 </p>
 
                 <div class="gift-reveal">
 
-                    <span class="gift-icon">🎁</span>
+                    <div class="gift-icon">🎁</div>
 
-                    <h3>Deine Belohnung</h3>
+                    <p class="eyebrow">DEINE BELOHNUNG</p>
 
-                    <p id="giftMessage">
-                        Hier wartet deine Überraschung.
-                    </p>
+                    <h3>Ein letzter Schatz wartet.</h3>
 
-                    <button id="revealButton" class="gold-button">
-                        ÜBERRASCHUNG ANSEHEN
-                        →
+                    <p id="giftMessage"></p>
+
+                    <button id="revealButton" class="main-button">
+                        <span>ÜBERRASCHUNG ANSEHEN</span>
+                        <span>→</span>
                     </button>
 
-                    <div id="giftContent" class="hidden gift-content">
-                        <h3>GLÜCKWUNSCH!</h3>
-                        <p>
-                            Du hast das Geheimnis der Mine gelüftet.
-                            Hier kommt deine Überraschung!
-                        </p>
+                    <div id="giftContent" class="gift-content hidden">
+
+                        <div class="title-line"></div>
+
+                        <h3 id="giftTitle"></h3>
+
+                        <p id="giftText"></p>
+
                     </div>
 
                 </div>
@@ -278,6 +291,7 @@
         <span>⛏</span>
         DIE VERLORENE MINE
         <span>✦</span>
+        <span>07</span>
     </footer>
 
 
@@ -285,4 +299,3 @@
 
 </body>
 </html>
-
