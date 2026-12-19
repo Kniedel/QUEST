@@ -785,12 +785,17 @@ function openRiddle(index) {
 function normalizeAnswer(value) {
 
     return value
+        .toUpperCase()
+        .replace(/Ä/g, "AE")
+        .replace(/Ö/g, "OE")
+        .replace(/Ü/g, "UE")
+        .replace(/ß/g, "SS")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
-        .toUpperCase()
         .replace(/[^A-Z0-9]/g, "");
 
 }
+
 
 
 /* ==========================================
