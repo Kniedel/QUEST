@@ -1,1 +1,57 @@
+/* Allgemeine Einstellungen */
 
+:root {
+    --background: #101014;
+    --primary: #8b5cf6;
+    --secondary: #242033;
+    --text: #ffffff;
+    --accent: #c084fc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    text-align: center;
+}
+
+/* Überschrift */
+
+header {
+    padding: 60px 20px;
+}
+
+h1 {
+    color: var(--primary);
+    font-size: 40px;
+}
+
+/* Hauptbereich */
+
+main {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+section {
+    background: var(--secondary);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+/* Button */
+
+button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+}
