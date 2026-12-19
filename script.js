@@ -1,6 +1,7 @@
 
 /* ==========================================
    DIE VERLORENE MINE
+   PROJECT UNKNOWN
    Vollständige Spielsteuerung
 ========================================== */
 
@@ -14,25 +15,25 @@ const riddles = [
     // STATION 1
 
     {
-        title: "Der alte Funkspruch",
+        title: "Die letzte Fackel",
         category: "Höhleneingang 01 · Geheimschrift",
 
         description:
-            "Du entdeckst eine alte Steintafel. Darauf befindet sich eine Nachricht, deren Buchstaben verändert wurden.\n\n" +
+            "Du betrittst einen dunklen Höhlengang. An der Wand findest du eine Nachricht, die offenbar von einem früheren Abenteurer hinterlassen wurde.\n\n" +
             "Jeder Buchstabe wurde um dieselbe Anzahl an Stellen im Alphabet verschoben.\n\n" +
-            "Finde heraus, wie die ursprüngliche Nachricht lautet.",
+            "Entschlüssele die Nachricht. Vielleicht hilft sie dir dabei, nicht im Dunkeln zu stehen.",
 
         content:
-            "GHU ZHJ LVW RIIHQ",
+            "GLH IDFNHO EUHQQW",
 
         answers: [
-            "DER WEG IST OFFEN"
+            "DIE FACKEL BRENNT"
         ],
 
         hints: [
             "Die Nachricht wurde mit einer Caesar-Verschlüsselung verändert.",
             "Alle Buchstaben wurden um dieselbe Anzahl an Stellen im Alphabet verschoben.",
-            "Schiebe die Buchstaben drei Stellen zurück. Der erste Buchstabe G wird zu D."
+            "Schiebe die Buchstaben drei Stellen zurück. G wird zu D."
         ]
     },
 
@@ -66,29 +67,30 @@ const riddles = [
     // STATION 3
 
     {
-        title: "Die vergessene Steintafel",
+        title: "Die Koordinaten des Abenteurers",
         category: "Höhleneingang 03 · Koordinatenrätsel",
 
         description:
-            "Du findest eine alte Tafel mit einem Buchstabenfeld.\n\n" +
-            "Die Zahlen darunter sind Koordinaten. Die erste Zahl bezeichnet die Zeile, die zweite die Spalte.\n\n" +
-            "Lies die markierten Buchstaben der Reihe nach. Sie ergeben einen Begriff, der tief unter der Erde zu finden ist.",
+            "Du findest eine alte Steintafel mit einem Buchstabenfeld.\n\n" +
+            "Eine Nachricht wurde darin versteckt. Die Buchstaben stehen nicht nebeneinander, sondern sind über die Tafel verteilt.\n\n" +
+            "Die erste Zahl bezeichnet die Zeile, die zweite die Spalte.\n\n" +
+            "Lies die Buchstaben anhand der Koordinaten der Reihe nach. Sie ergeben den Namen eines Abenteurers.",
 
         content:
-            "S   T   O   L\n" +
-            "L   E   N   X\n" +
-            "A   B   C   D\n" +
-            "E   F   G   H\n\n" +
-            "(1,1) → (1,2) → (1,3) → (1,4) → (2,1) → (2,2) → (2,3)",
+            "A   T   M   R\n" +
+            "C   K   P   S\n" +
+            "J   A   D   I\n" +
+            "H   N   O   L\n\n" +
+            "(2,3) → (1,1) → (1,2) → (1,4) → (3,4) → (2,1) → (2,2)",
 
         answers: [
-            "STOLLEN"
+            "PATRICK"
         ],
 
         hints: [
-            "Die erste Zahl gibt die Zeile an, die zweite die Spalte.",
+            "Die erste Zahl gibt die Zeile an. Die zweite Zahl gibt die Spalte an.",
             "Du musst nicht das ganze Feld lesen. Nur die sieben angegebenen Positionen sind wichtig.",
-            "Die Buchstaben ergeben S, T, O, L, L, E, N."
+            "Die Buchstaben lauten P, A, T, R, I, C und K."
         ]
     },
 
@@ -101,7 +103,8 @@ const riddles = [
 
         description:
             "Vier Abenteurer haben die Mine betreten. Jeder besitzt genau einen Gegenstand. Kein Gegenstand kommt doppelt vor.\n\n" +
-            "Finde heraus, wer den Schlüssel trägt.",
+            "Finde heraus, wer den Schlüssel trägt.\n\n" +
+            "Lies alle Hinweise genau. Manche davon schränken mehrere Möglichkeiten ein.",
 
         content:
             "PERSONEN:\n" +
@@ -109,21 +112,21 @@ const riddles = [
             "GEGENSTÄNDE:\n" +
             "Seil · Fackel · Schlüssel · Karte\n\n" +
             "HINWEISE:\n\n" +
-            "1. Mira besitzt weder Seil noch Karte.\n" +
-            "2. Ben besitzt die Fackel.\n" +
-            "3. Cora besitzt weder Schlüssel noch Fackel.\n" +
-            "4. Dax besitzt weder Seil noch Schlüssel.\n" +
-            "5. Mira besitzt nicht die Fackel.\n\n" +
+            "1. Ben besitzt das Seil.\n" +
+            "2. Dax besitzt die Karte.\n" +
+            "3. Mira besitzt weder das Seil noch die Karte.\n" +
+            "4. Cora besitzt nicht die Fackel.\n" +
+            "5. Der Schlüssel gehört weder Ben noch Dax.\n\n" +
             "Wer besitzt den Schlüssel?",
 
         answers: [
-            "MIRA"
+            "CORA"
         ],
 
         hints: [
-            "Ben besitzt die Fackel. Damit scheiden für Ben drei Gegenstände aus.",
-            "Cora kann nur Seil oder Karte besitzen. Dax kann nur Fackel oder Karte besitzen, aber Fackel ist bereits vergeben.",
-            "Dax besitzt die Karte. Cora besitzt das Seil. Ben die Fackel. Der Schlüssel bleibt für Mira."
+            "Ben und Dax haben bereits zwei Gegenstände sicher zugeordnet.",
+            "Mira kann nur noch Fackel oder Schlüssel besitzen. Cora kann ebenfalls nur noch Fackel oder Schlüssel besitzen.",
+            "Da Cora nicht die Fackel besitzt, bleibt für sie der Schlüssel."
         ]
     },
 
@@ -135,21 +138,21 @@ const riddles = [
         category: "Höhleneingang 05 · Morsecode",
 
         description:
-            "Ein altes Funkgerät wurde zwischen den Felsen gefunden. Es hat eine Nachricht empfangen.\n\n" +
+            "Zwischen den Felsen findest du ein altes Funkgerät. Es hat eine Nachricht empfangen.\n\n" +
             "Die Nachricht wurde im internationalen Morsealphabet übertragen.\n\n" +
             "Entschlüssele die Nachricht. Die Morse-Tafel findest du direkt unter der Aufgabe.",
 
         content:
-            ".... / .- / .-.. / -",
+            "..-. / .- / -.-. / -.- / . / .-..",
 
         answers: [
-            "HALT"
+            "FACKEL"
         ],
 
         hints: [
             "Ein Punkt steht für ein kurzes Signal, ein Strich für ein langes Signal.",
             "Jeder Abschnitt zwischen zwei Schrägstrichen steht für einen Buchstaben.",
-            ".... = H, .- = A, .-.. = L und - = T."
+            "..-. = F, .- = A, -.-. = C, -.- = K, . = E und .-.. = L."
         ]
     },
 
@@ -161,23 +164,22 @@ const riddles = [
         category: "Höhleneingang 06 · Buchstabenrätsel",
 
         description:
-            "Du findest eine alte Karte. Die Nachricht darauf scheint mit einer seltsamen Methode verschlüsselt zu sein.\n\n" +
-            "Die Buchstaben sind nicht verändert worden. Zwischen ihnen befinden sich lediglich Ablenkungen.\n\n" +
-            "Lies die Nachricht, indem du immer einen Buchstaben überspringst. Beginne beim ersten Buchstaben.",
+            "Du findest eine alte Karte. Darauf befindet sich eine verschlüsselte Nachricht.\n\n" +
+            "Die Buchstaben wurden nicht verändert. Stattdessen wurde jeder Buchstabe der Nachricht mit einem zusätzlichen Buchstaben ergänzt.\n\n" +
+            "Lies immer den ersten Buchstaben eines Paares und überspringe den zweiten.\n\n" +
+            "Beginne ganz links. Die Nachricht besteht aus mehreren Wörtern.",
 
         content:
-            "F X I X N X D X E\n" +
-            "D X A X S\n" +
-            "T X O X R",
+            "FQ IW NE DR ET DY EU NI SO CP HA CS HD AF CG HT",
 
         answers: [
-            "FINDE DAS TOR"
+            "FINDE DEN SCHACHT"
         ],
 
         hints: [
-            "Du musst keine Buchstaben im Alphabet verschieben.",
-            "Lies immer den ersten Buchstaben und überspringe dann einen Buchstaben.",
-            "Die Wörter lauten FINDE, DAS und TOR."
+            "Die Buchstaben wurden nicht im Alphabet verschoben.",
+            "Jedes Paar besteht aus einem Buchstaben der Nachricht und einem Ablenkungsbuchstaben.",
+            "Lies immer den ersten Buchstaben jedes Paares. Die Nachricht lautet FINDE DEN SCHACHT."
         ]
     },
 
@@ -189,27 +191,27 @@ const riddles = [
         category: "Station 07 · Das letzte Rätsel",
 
         description:
-            "Du hast sechs Höhleneingänge erkundet. Auf deinem Weg hast du eine Nachricht, eine Zahlenfolge, einen unterirdischen Begriff, einen Schlüsselbesitzer, ein Funksignal und eine Anweisung gefunden.\n\n" +
-            "Vor dir steht die gewaltige Steintür.\n\n" +
-            "Du hast den Schlüssel. Du kennst das Ziel. Du musst jetzt nur noch herausfinden, was du tun sollst.",
+            "Du hast sechs Höhleneingänge erkundet. Jetzt stehst du vor der gewaltigen Steintür.\n\n" +
+            "Ein letztes Rätsel trennt dich von deinem Ziel.\n\n" +
+            "Auf der Tür steht eine Zahlenfolge. Jeder Zahl ist ein Buchstabe des Alphabets zugeordnet.\n\n" +
+            "A = 1, B = 2, C = 3 und so weiter bis Z = 26.\n\n" +
+            "Die Schrägstriche trennen die einzelnen Wörter.\n\n" +
+            "Entschlüssele die letzte Anweisung.",
 
         content:
-            "DER WEG IST OFFEN\n\n" +
-            "STOLLEN\n\n" +
-            "MIRA BESITZT DEN SCHLÜSSEL\n\n" +
-            "HALT\n\n" +
-            "FINDE DAS TOR\n\n" +
-            "Was ist die letzte Anweisung?",
+            "4 – 18 – 5 – 8 – 5\n\n" +
+            "4 – 5 – 14\n\n" +
+            "19 – 3 – 8 – 12 – 21 – 5 – 19 – 19 – 5 – 12",
 
         answers: [
-            "ÖFFNE DAS TOR",
-            "OEFFNE DAS TOR"
+            "DREHE DEN SCHLUESSEL",
+            "DREHE DEN SCHLÜSSEL"
         ],
 
         hints: [
-            "Du brauchst keine neue Verschlüsselung. Die bisherigen Rätsel geben dir die Informationen.",
-            "Du hast einen Schlüssel, ein Tor und die Anweisung, das Tor zu finden.",
-            "Die letzte Anweisung lautet: ÖFFNE DAS TOR."
+            "Die Zahlen stehen für Buchstabenpositionen im Alphabet.",
+            "Die erste Zahl ist 4. Der vierte Buchstabe ist D.",
+            "Die drei Wörter lauten DREHE, DEN und SCHLÜSSEL. Die letzte Anweisung lautet: DREHE DEN SCHLÜSSEL."
         ]
     }
 
@@ -338,8 +340,8 @@ const resetButton = document.getElementById("resetButton");
    5. SPIELSTAND
 ========================================== */
 
-const SAVE_KEY = "lostMineProgress_v4";
-const NOTES_KEY = "lostMineNotes_v4";
+const SAVE_KEY = "lostMineProgress_v5";
+const NOTES_KEY = "lostMineNotes_v5";
 
 let unlockedLevel = 0;
 let currentLevel = 0;
@@ -731,7 +733,6 @@ function openRiddle(index) {
     feedback.style.color = "";
 
 
-    // WICHTIG:
     // Button bei jeder neuen Station aktivieren.
 
     checkButton.disabled = false;
@@ -795,7 +796,6 @@ function normalizeAnswer(value) {
         .replace(/[^A-Z0-9]/g, "");
 
 }
-
 
 
 /* ==========================================
@@ -1062,3 +1062,4 @@ resetButton.addEventListener("click", () => {
    ENDE DER SPIELSTEUERUNG
 ========================================== */
 
+ 
