@@ -2,7 +2,7 @@
 /* ==========================================
    DIE VERLORENE MINE
    PROJECT UNKNOWN
-   Spelunky-2-Geschenk-Quest
+   Spelunky 2 Geschenk-Quest
 ========================================== */
 
 
@@ -160,27 +160,24 @@ const riddles = [
 
     {
         title: "Die vergessene Karte",
-        category: "Höhleneingang 06 · Spaltenrätsel",
+        category: "Höhleneingang 06 · Buchstabenrätsel",
 
         description:
-            "Auf einer alten Karte findest du eine verschlüsselte Nachricht. Die Buchstaben wurden nicht verändert, sondern nur vertauscht.\n\n" +
-            "Das Schlüsselwort lautet MINE. Schreibe es über vier Spalten und sortiere seine Buchstaben alphabetisch. Die Spalten werden dabei mitverschoben.\n\n" +
-            "Die verschlüsselte Nachricht wurde in dieser alphabetischen Reihenfolge spaltenweise ausgelesen. Stelle die ursprüngliche Reihenfolge wieder her und lies die Nachricht zeilenweise.\n\n" +
-            "Das letzte X dient nur als Füllbuchstabe.",
+            "Auf einer alten Karte findest du eine verschlüsselte Nachricht. Die Buchstaben wurden nach einem festen Muster verändert.\n\n" +
+            "Der erste Buchstabe wurde im Alphabet um eine Stelle nach vorne verschoben, der zweite um eine Stelle zurück. Danach wiederholt sich das Muster.\n\n" +
+            "Mach die Verschiebungen rückgängig und entschlüssele die Nachricht.",
 
         content:
-            "SCHLÜSSELWORT: MINE\n\n" +
-            "VERSCHLÜSSELTE NACHRICHT:\n\n" +
-            "DNAXIDCHFESCNEHT",
+            "GHOCF CFM TBIZDGU",
 
         answers: [
             "FINDE DEN SCHACHT"
         ],
 
         hints: [
-            "Sortiere MINE alphabetisch: E, I, M, N. Die ursprünglichen Spalten stehen also in der Reihenfolge 4, 2, 1, 3.",
-            "Teile die Nachricht in vier Spalten auf. Die erste Gruppe gehört zur alphabetisch ersten Spalte, also E. Danach folgen I, M und N. Ordne sie anschließend wieder in die ursprüngliche Reihenfolge M, I, N, E.",
-            "Die ursprünglichen Spalten lauten FESC, IDCH, NEHT und DNAX. Lies sie zeilenweise. Das letzte X kannst du weglassen."
+            "Die Verschiebungen wechseln immer zwischen +1 und -1. Um die Nachricht zu entschlüsseln, musst du genau in die entgegengesetzte Richtung gehen.",
+            "Beim ersten Buchstaben G gehst du eine Stelle zurück. Beim zweiten H gehst du eine Stelle nach vorne. Das Muster wiederholt sich.",
+            "Die ersten fünf Buchstaben ergeben FINDE. Die vollständige Nachricht lautet FINDE DEN SCHACHT."
         ]
     },
 
@@ -233,7 +230,7 @@ const giftSettings = {
     text:
         "Du hast alle sieben Rätsel gelöst und den Schatz der Mine gefunden.\n\n" +
         "Deine Belohnung? Ein Abenteuer, das jetzt dir gehört.\n\n" +
-        "SPELUNKY 2 GEHÖRT JETZT DIR!\n\n" +
+        "Spelunky 2 gehört jetzt dir!\n\n" +
         "Viel Spaß beim Erkunden, Graben, Sterben und nochmal von vorne anfangen."
 
 };
