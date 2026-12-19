@@ -1,19 +1,15 @@
 
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#202522">
-
     <title>Die verlorene Mine</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
     <div class="cave-bg">
         <div class="rock rock-one"></div>
         <div class="rock rock-two"></div>
@@ -34,29 +30,17 @@
         </div>
     </header>
 
-
     <main>
 
         <!-- STARTSEITE -->
 
         <section id="home" class="screen home-screen">
-
-            <div class="entrance-decoration">
-                <span>◆</span>
-                <span>✦</span>
-                <span>◆</span>
-            </div>
-
             <div class="home-content">
-
                 <p class="eyebrow">EIN UNBEKANNTER ORT · EINE VERLORENE EXPEDITION</p>
 
                 <div class="main-icon">⛏</div>
 
-                <h1>
-                    DIE VERLORENE
-                    <span>MINE</span>
-                </h1>
+                <h1>DIE VERLORENE <span>MINE</span></h1>
 
                 <div class="title-line"></div>
 
@@ -70,8 +54,7 @@
                 </p>
 
                 <div class="warning">
-                    ⚠ Vorsicht: Einsturzgefahr. Und irgendwas
-                    bewegt sich da hinten.
+                    ⚠ Einsturzgefahr. Und irgendwas bewegt sich da hinten.
                 </div>
 
                 <button id="startButton" class="main-button">
@@ -82,35 +65,24 @@
                 <p class="small-note">
                     Für Schäden an der Ausrüstung wird keine Haftung übernommen.
                 </p>
-
             </div>
 
             <div class="bottom-decoration">
                 〈 TIEF UNTER DER ERDE 〉
             </div>
-
         </section>
 
 
         <!-- HÖHLENÜBERSICHT -->
 
         <section id="mapScreen" class="screen hidden">
-
             <div class="section-heading">
-
                 <p class="eyebrow">UNTERIRDISCHES TUNNELSYSTEM</p>
-
                 <h2>Die Höhleneingänge</h2>
-
-                <p>
-                    Sechs Eingänge. Sechs Geheimnisse.
-                    Eine letzte Tür.
-                </p>
-
+                <p>Sechs Eingänge. Sechs Geheimnisse. Eine letzte Tür.</p>
             </div>
 
             <div class="map-card">
-
                 <div class="map-header">
                     <span>FORTSCHRITT DER EXPEDITION</span>
                     <span id="mapProgressText">0 / 7</span>
@@ -127,14 +99,12 @@
                     <span><i class="legend-locked"></i> Verschlossen</span>
                     <span><i class="legend-done"></i> Abgeschlossen</span>
                 </div>
-
             </div>
 
             <p class="map-footer">
                 Die große Steintür lässt sich erst öffnen,
                 wenn alle sechs Höhleneingänge erkundet wurden.
             </p>
-
         </section>
 
 
@@ -143,7 +113,6 @@
         <section id="riddleScreen" class="screen hidden">
 
             <div class="riddle-top">
-
                 <button id="mapButton" class="back-button">
                     ← ZURÜCK ZU DEN EINGÄNGEN
                 </button>
@@ -151,31 +120,40 @@
                 <span id="stationNumber" class="station-number">
                     HÖHLENEINGANG 01
                 </span>
-
             </div>
 
             <div class="riddle-card">
-
                 <div class="card-decoration">✦</div>
 
-                <p id="riddleCategory" class="eyebrow">
-                    GEHEIMNISVOLLE STEINTAFEL
-                </p>
-
+                <p id="riddleCategory" class="eyebrow"></p>
                 <h2 id="riddleTitle"></h2>
 
-                <div id="riddleDescription"
-                     class="riddle-description"></div>
+                <div id="riddleDescription" class="riddle-description"></div>
 
                 <div class="content-frame">
                     <div class="content-label">GEFUNDENE INSCHRIFT</div>
-
-                    <div id="riddleContent"
-                         class="riddle-content"></div>
+                    <div id="riddleContent" class="riddle-content"></div>
                 </div>
 
-                <div class="answer-section">
+                <!-- Morse-Tafel -->
 
+                <div id="morsePanel" class="tool-panel hidden">
+                    <div class="tool-heading">
+                        <span>📡 MORSE-ALPHABET</span>
+                        <span>SPICKZETTEL</span>
+                    </div>
+
+                    <p class="tool-description">
+                        Jeder Buchstabe besitzt eine eindeutige Kombination
+                        aus kurzen und langen Signalen.
+                    </p>
+
+                    <div id="morseTable" class="morse-table"></div>
+                </div>
+
+                <!-- Antwort -->
+
+                <div class="answer-section">
                     <label for="answerInput">DEINE LÖSUNG</label>
 
                     <input
@@ -192,19 +170,18 @@
                     </button>
 
                     <p id="feedback" aria-live="polite"></p>
-
                 </div>
 
-                <div class="hint-section">
+                <!-- Hinweise -->
 
+                <div class="hint-section">
                     <div class="hint-heading">
                         <span>💡 HILFESTELLUNGEN</span>
                         <span id="hintCounter">0 / 3</span>
                     </div>
 
                     <p class="hint-intro">
-                        Ein kleiner Denkanstoß schadet nicht.
-                        Angeblich.
+                        Ein kleiner Denkanstoß schadet nicht. Angeblich.
                     </p>
 
                     <button id="hintButton" class="hint-button">
@@ -212,26 +189,46 @@
                     </button>
 
                     <div id="hintList"></div>
-
                 </div>
 
-            </div>
+                <!-- Notizbuch -->
 
+                <div class="notes-section">
+                    <div class="hint-heading">
+                        <span>📓 DEIN NOTIZBUCH</span>
+                        <span>PRIVATE NOTIZEN</span>
+                    </div>
+
+                    <p class="hint-intro">
+                        Schreib dir Zahlen, Ideen oder Zwischenergebnisse auf.
+                        Deine Notizen bleiben beim Wechsel der Station erhalten.
+                    </p>
+
+                    <textarea
+                        id="notesInput"
+                        rows="5"
+                        placeholder="Hier kannst du deine Gedanken festhalten ..."
+                    ></textarea>
+
+                    <div class="notes-footer">
+                        <span id="notesStatus">Notizen werden gespeichert.</span>
+                        <button id="clearNotesButton" class="small-button">
+                            NOTIZEN LÖSCHEN
+                        </button>
+                    </div>
+                </div>
+            </div>
         </section>
 
 
         <!-- FINALE -->
 
         <section id="finalScreen" class="screen hidden">
-
             <div class="final-card">
-
                 <div class="final-symbol">🏆</div>
 
                 <p class="eyebrow">EXPEDITION ABGESCHLOSSEN</p>
-
                 <h2>GGWP!</h2>
-
                 <p class="final-subtitle">LAST ONE STANDING.</p>
 
                 <div class="title-line"></div>
@@ -250,13 +247,10 @@
                 </p>
 
                 <div class="gift-reveal">
-
                     <div class="gift-icon">🎁</div>
 
                     <p class="eyebrow">DEINE BELOHNUNG</p>
-
                     <h3>Ein letzter Schatz wartet.</h3>
-
                     <p id="giftMessage"></p>
 
                     <button id="revealButton" class="main-button">
@@ -265,27 +259,19 @@
                     </button>
 
                     <div id="giftContent" class="gift-content hidden">
-
                         <div class="title-line"></div>
-
                         <h3 id="giftTitle"></h3>
-
                         <p id="giftText"></p>
-
                     </div>
-
                 </div>
 
                 <button id="resetButton" class="reset-button">
                     EXPEDITION NEU STARTEN
                 </button>
-
             </div>
-
         </section>
 
     </main>
-
 
     <footer>
         <span>⛏</span>
@@ -294,8 +280,8 @@
         <span>07</span>
     </footer>
 
-
     <script src="script.js"></script>
-
 </body>
 </html>
+
+
