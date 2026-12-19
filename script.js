@@ -230,8 +230,7 @@ const giftSettings = {
     text:
         "Du hast alle sieben Rätsel gelöst und den Schatz der Mine gefunden.\n\n" +
         "Deine Belohnung? Ein Abenteuer, das jetzt dir gehört.\n\n" +
-        "Spelunky 2 gehört jetzt dir!\n\n" +
-        "Viel Spaß beim Erkunden, Graben, Sterben und nochmal von vorne anfangen."
+        "Spelunky 2 gehört jetzt dir!\n\n"
 
 };
 
