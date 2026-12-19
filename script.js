@@ -2,7 +2,7 @@
 /* ==========================================
    DIE VERLORENE MINE
    PROJECT UNKNOWN
-   Vollständige Spielsteuerung
+   Spelunky-2-Geschenk-Quest
 ========================================== */
 
 
@@ -103,30 +103,30 @@ const riddles = [
 
         description:
             "Vier Abenteurer haben die Mine betreten. Jeder besitzt genau einen Gegenstand. Kein Gegenstand kommt doppelt vor.\n\n" +
-            "Finde heraus, wer den Schlüssel trägt.\n\n" +
-            "Lies alle Hinweise genau. Manche davon schränken mehrere Möglichkeiten ein.",
+            "Die Aufzeichnungen sind unvollständig. Du musst alle Hinweise miteinander kombinieren, um herauszufinden, wer den Schlüssel trägt.\n\n" +
+            "PERSONEN:\n" +
+            "Nora · Emil · Jule · Tarek\n\n" +
+            "GEGENSTÄNDE:\n" +
+            "Seil · Fackel · Karte · Schlüssel\n\n" +
+            "Keiner der Hinweise verrät dir direkt, wer den Schlüssel besitzt.\n\n" +
+            "Wer trägt ihn?",
 
         content:
-            "PERSONEN:\n" +
-            "Mira · Ben · Cora · Dax\n\n" +
-            "GEGENSTÄNDE:\n" +
-            "Seil · Fackel · Schlüssel · Karte\n\n" +
-            "HINWEISE:\n\n" +
-            "1. Ben besitzt das Seil.\n" +
-            "2. Dax besitzt die Karte.\n" +
-            "3. Mira besitzt weder das Seil noch die Karte.\n" +
-            "4. Cora besitzt nicht die Fackel.\n" +
-            "5. Der Schlüssel gehört weder Ben noch Dax.\n\n" +
-            "Wer besitzt den Schlüssel?",
+            "1. Nora hat weder die Karte noch den Schlüssel.\n\n" +
+            "2. Emil hat weder das Seil noch die Karte.\n\n" +
+            "3. Jule hat weder den Schlüssel noch das Seil.\n\n" +
+            "4. Tarek hat weder die Fackel noch die Karte.\n\n" +
+            "5. Tarek besitzt auch nicht das Seil.\n\n" +
+            "Jeder Gegenstand wird genau einmal vergeben.",
 
         answers: [
-            "CORA"
+            "TAREK"
         ],
 
         hints: [
-            "Ben und Dax haben bereits zwei Gegenstände sicher zugeordnet.",
-            "Mira kann nur noch Fackel oder Schlüssel besitzen. Cora kann ebenfalls nur noch Fackel oder Schlüssel besitzen.",
-            "Da Cora nicht die Fackel besitzt, bleibt für sie der Schlüssel."
+            "Erstelle eine Tabelle mit vier Personen und vier Gegenständen. Streiche bei jedem Hinweis die unmöglichen Zuordnungen.",
+            "Nora, Emil und Jule können nach den Hinweisen nicht alle Gegenstände bekommen. Überlege, welche Gegenstände für Tarek überhaupt noch übrig bleiben.",
+            "Tarek kann weder Fackel, Karte noch Seil besitzen. Der einzige Gegenstand, der noch übrig bleibt, ist der Schlüssel."
         ]
     },
 
@@ -143,16 +143,16 @@ const riddles = [
             "Entschlüssele die Nachricht. Die Morse-Tafel findest du direkt unter der Aufgabe.",
 
         content:
-            "..-. / .- / -.-. / -.- / . / .-..",
+            "..-. / --- / .-. / - / -. / .. / - / .",
 
         answers: [
-            "FACKEL"
+            "FORTNITE"
         ],
 
         hints: [
             "Ein Punkt steht für ein kurzes Signal, ein Strich für ein langes Signal.",
             "Jeder Abschnitt zwischen zwei Schrägstrichen steht für einen Buchstaben.",
-            "..-. = F, .- = A, -.-. = C, -.- = K, . = E und .-.. = L."
+            "Die Buchstaben ergeben F O R T N I T E."
         ]
     },
 
@@ -161,25 +161,28 @@ const riddles = [
 
     {
         title: "Die vergessene Karte",
-        category: "Höhleneingang 06 · Buchstabenrätsel",
+        category: "Höhleneingang 06 · Spaltentransposition",
 
         description:
             "Du findest eine alte Karte. Darauf befindet sich eine verschlüsselte Nachricht.\n\n" +
-            "Die Buchstaben wurden nicht verändert. Stattdessen wurde jeder Buchstabe der Nachricht mit einem zusätzlichen Buchstaben ergänzt.\n\n" +
-            "Lies immer den ersten Buchstaben eines Paares und überspringe den zweiten.\n\n" +
-            "Beginne ganz links. Die Nachricht besteht aus mehreren Wörtern.",
+            "Diesmal wurden die Buchstaben nicht verändert. Sie wurden lediglich anders angeordnet.\n\n" +
+            "Auf der Karte steht das Schlüsselwort MINE. Die Nachricht wurde ursprünglich zeilenweise in vier Spalten geschrieben. Anschließend wurden die Spalten anhand des Schlüsselworts alphabetisch sortiert und nacheinander ausgelesen.\n\n" +
+            "Du musst die ursprüngliche Reihenfolge der Spalten wiederherstellen und die Nachricht erneut zeilenweise lesen.\n\n" +
+            "Die Nachricht enthält keine Leerzeichen. Setze sie am Ende sinnvoll zusammen.",
 
         content:
-            "FQ IW NE DR ET DY EU NI SO CP HA CS HD AF CG HT",
+            "SCHLÜSSELWORT: MINE\n\n" +
+            "VERSCHLÜSSELTE NACHRICHT:\n\n" +
+            "DNAIDCHFESCNEHT",
 
         answers: [
             "FINDE DEN SCHACHT"
         ],
 
         hints: [
-            "Die Buchstaben wurden nicht im Alphabet verschoben.",
-            "Jedes Paar besteht aus einem Buchstaben der Nachricht und einem Ablenkungsbuchstaben.",
-            "Lies immer den ersten Buchstaben jedes Paares. Die Nachricht lautet FINDE DEN SCHACHT."
+            "Sortiere die Buchstaben des Schlüsselworts alphabetisch. Die Reihenfolge lautet E, I, M, N. Die verschlüsselte Nachricht wurde in dieser Reihenfolge ausgelesen.",
+            "Die vier Spalten haben unterschiedlich viele Buchstaben: 3, 4, 4 und 4. Teile die Nachricht zuerst in diese vier Spalten auf. Danach ordnest du die Spalten wieder nach M, I, N, E an.",
+            "Die vier ursprünglichen Spalten lauten FESC, IDCH, NEHT und DNA. Lies die Buchstaben zeilenweise von links nach rechts. Es entsteht FINDEDENSCHACHT."
         ]
     },
 
@@ -225,13 +228,16 @@ const riddles = [
 const giftSettings = {
 
     message:
-        "Du hast den Schatz der Mine gefunden. Aber es wartet noch eine Überraschung auf dich.",
+        "Du hast die Expedition durch die Mine gemeistert. Doch tief unter der Erde wartet noch ein letzter Schatz auf dich.",
 
     title:
-        "GLÜCKWUNSCH!",
+        "GLÜCKWUNSCH, ABENTEURER!",
 
     text:
-        "Du hast die Expedition gemeistert! Hier kommt deine Überraschung."
+        "Du hast alle sieben Rätsel gelöst und den Schatz der Mine gefunden.\n\n" +
+        "Deine Belohnung? Ein Abenteuer, das jetzt dir gehört.\n\n" +
+        "SPelunky 2 gehört jetzt dir!\n\n" +
+        "Viel Spaß beim Erkunden, Graben, Sterben und nochmal von vorne anfangen."
 
 };
 
@@ -340,8 +346,8 @@ const resetButton = document.getElementById("resetButton");
    5. SPIELSTAND
 ========================================== */
 
-const SAVE_KEY = "lostMineProgress_v5";
-const NOTES_KEY = "lostMineNotes_v5";
+const SAVE_KEY = "lostMineProgress_v6";
+const NOTES_KEY = "lostMineNotes_v6";
 
 let unlockedLevel = 0;
 let currentLevel = 0;
@@ -1061,5 +1067,7 @@ resetButton.addEventListener("click", () => {
 /* ==========================================
    ENDE DER SPIELSTEUERUNG
 ========================================== */
+
+
 
  
