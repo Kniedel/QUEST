@@ -1,5 +1,4 @@
 
-
 /* ==========================================
    DIE VERLORENE MINE
    Vollständige Spielsteuerung
@@ -8,12 +7,11 @@
 
 /* ==========================================
    1. DIE SIEBEN RÄTSEL
-   Hier kannst du Aufgaben bearbeiten.
 ========================================== */
 
 const riddles = [
 
-    // HÖHLENEINGANG 01
+    // STATION 1
 
     {
         title: "Der alte Funkspruch",
@@ -25,21 +23,21 @@ const riddles = [
             "Finde heraus, wie die ursprüngliche Nachricht lautet.",
 
         content:
-            "WKH GRRU LV RSHQ",
+            "GHU ZHJ LVW RIIHQ",
 
         answers: [
-            "THE DOOR IS OPEN"
+            "DER WEG IST OFFEN"
         ],
 
         hints: [
             "Die Nachricht wurde mit einer Caesar-Verschlüsselung verändert.",
             "Alle Buchstaben wurden um dieselbe Anzahl an Stellen im Alphabet verschoben.",
-            "Probiere verschiedene Verschiebungen aus, bis eine sinnvolle Nachricht entsteht."
+            "Schiebe die Buchstaben drei Stellen zurück. Der erste Buchstabe G wird zu D."
         ]
     },
 
 
-    // HÖHLENEINGANG 02
+    // STATION 2
 
     {
         title: "Die Zahlen der Mine",
@@ -65,37 +63,37 @@ const riddles = [
     },
 
 
-    // HÖHLENEINGANG 03
+    // STATION 3
 
     {
         title: "Die vergessene Steintafel",
-        category: "Höhleneingang 03 · Koordinaten",
+        category: "Höhleneingang 03 · Koordinatenrätsel",
 
         description:
-            "Eine alte Steintafel enthält vier versteckte Buchstaben.\n\n" +
+            "Du findest eine alte Tafel mit einem Buchstabenfeld.\n\n" +
             "Die Zahlen darunter sind Koordinaten. Die erste Zahl bezeichnet die Zeile, die zweite die Spalte.\n\n" +
-            "Lies die vier markierten Positionen der Reihe nach.",
+            "Lies die markierten Buchstaben der Reihe nach. Sie ergeben einen Begriff, der tief unter der Erde zu finden ist.",
 
         content:
-            "C   X   X   X\n" +
-            "X   X   A   X\n" +
-            "X   V   X   X\n" +
-            "X   X   X   E\n\n" +
-            "(1,1) → (2,3) → (3,2) → (4,4)",
+            "S   T   O   L\n" +
+            "L   E   N   X\n" +
+            "A   B   C   D\n" +
+            "E   F   G   H\n\n" +
+            "(1,1) → (1,2) → (1,3) → (1,4) → (2,1) → (2,2) → (2,3)",
 
         answers: [
-            "CAVE"
+            "STOLLEN"
         ],
 
         hints: [
-            "Die Zahlen geben Koordinaten innerhalb des Buchstabenfeldes an.",
             "Die erste Zahl gibt die Zeile an, die zweite die Spalte.",
-            "Die vier Buchstaben sind C, A, V und E."
+            "Du musst nicht das ganze Feld lesen. Nur die sieben angegebenen Positionen sind wichtig.",
+            "Die Buchstaben ergeben S, T, O, L, L, E, N."
         ]
     },
 
 
-    // HÖHLENEINGANG 04
+    // STATION 4
 
     {
         title: "Die vier Abenteurer",
@@ -106,30 +104,31 @@ const riddles = [
             "Finde heraus, wer den Schlüssel trägt.",
 
         content:
-            "ABENTEURER:\n" +
-            "Ada · Ben · Cora · Dax\n\n" +
+            "PERSONEN:\n" +
+            "Mira · Ben · Cora · Dax\n\n" +
             "GEGENSTÄNDE:\n" +
             "Seil · Fackel · Schlüssel · Karte\n\n" +
             "HINWEISE:\n\n" +
-            "1. Cora steht ganz links.\n" +
-            "2. Ben steht ganz rechts.\n" +
-            "3. Ada steht direkt rechts neben Cora.\n" +
-            "4. Der Besitzer des Schlüssels steht direkt links neben Ben.\n\n" +
+            "1. Mira besitzt weder Seil noch Karte.\n" +
+            "2. Ben besitzt die Fackel.\n" +
+            "3. Cora besitzt weder Schlüssel noch Fackel.\n" +
+            "4. Dax besitzt weder Seil noch Schlüssel.\n" +
+            "5. Mira besitzt nicht die Fackel.\n\n" +
             "Wer besitzt den Schlüssel?",
 
         answers: [
-            "DAX"
+            "MIRA"
         ],
 
         hints: [
-            "Ordne zunächst die vier Personen von links nach rechts.",
-            "Cora steht auf Position 1, Ben auf Position 4 und Ada direkt neben Cora.",
-            "Dax steht auf Position 3. Genau dort steht laut Hinweis auch der Besitzer des Schlüssels."
+            "Ben besitzt die Fackel. Damit scheiden für Ben drei Gegenstände aus.",
+            "Cora kann nur Seil oder Karte besitzen. Dax kann nur Fackel oder Karte besitzen, aber Fackel ist bereits vergeben.",
+            "Dax besitzt die Karte. Cora besitzt das Seil. Ben die Fackel. Der Schlüssel bleibt für Mira."
         ]
     },
 
 
-    // HÖHLENEINGANG 05
+    // STATION 5
 
     {
         title: "Das Signal der Tiefe",
@@ -137,77 +136,80 @@ const riddles = [
 
         description:
             "Ein altes Funkgerät wurde zwischen den Felsen gefunden. Es hat eine Nachricht empfangen.\n\n" +
-            "Die Nachricht wurde im internationalen Morsealphabet übertragen. Jeder Schrägstrich trennt einen Buchstaben.\n\n" +
-            "Entschlüssele die Nachricht.",
+            "Die Nachricht wurde im internationalen Morsealphabet übertragen.\n\n" +
+            "Entschlüssele die Nachricht. Die Morse-Tafel findest du direkt unter der Aufgabe.",
 
         content:
-            ".... / --- / .-.. / -..",
+            ".... / .- / .-.. / -",
 
         answers: [
-            "HOLD"
+            "HALT"
         ],
 
         hints: [
-            "Du benötigst das internationale Morsealphabet.",
-            "Übersetze jeden Abschnitt zwischen zwei Schrägstrichen einzeln.",
-            ".... = H, --- = O, .-.. = L und -.. = D."
+            "Ein Punkt steht für ein kurzes Signal, ein Strich für ein langes Signal.",
+            "Jeder Abschnitt zwischen zwei Schrägstrichen steht für einen Buchstaben.",
+            ".... = H, .- = A, .-.. = L und - = T."
         ]
     },
 
 
-    // HÖHLENEINGANG 06
+    // STATION 6
 
     {
         title: "Die vergessene Karte",
-        category: "Höhleneingang 06 · Entschlüsselung",
+        category: "Höhleneingang 06 · Buchstabenrätsel",
 
         description:
-            "Du findest drei verschlüsselte Wörter auf einer alten Karte.\n\n" +
-            "Jeder Buchstabe wurde im Alphabet um genau eine Stelle nach vorne verschoben.\n\n" +
-            "Schiebe jeden Buchstaben eine Stelle zurück und setze die drei Wörter zusammen.",
+            "Du findest eine alte Karte. Die Nachricht darauf scheint mit einer seltsamen Methode verschlüsselt zu sein.\n\n" +
+            "Die Buchstaben sind nicht verändert worden. Zwischen ihnen befinden sich lediglich Ablenkungen.\n\n" +
+            "Lies die Nachricht, indem du immer einen Buchstaben überspringst. Beginne beim ersten Buchstaben.",
 
         content:
-            "UIF   /   MBTU   /   EPPS",
+            "F X I X N X D X E\n" +
+            "D X A X S\n" +
+            "T X O X R",
 
         answers: [
-            "THE LAST DOOR"
+            "FINDE DAS TOR"
         ],
 
         hints: [
-            "Bei einer Verschiebung um eine Stelle wird aus B ein A und aus C ein B.",
-            "Entschlüssele jedes Wort einzeln.",
-            "Die Wörter lauten THE, LAST und DOOR."
+            "Du musst keine Buchstaben im Alphabet verschieben.",
+            "Lies immer den ersten Buchstaben und überspringe dann einen Buchstaben.",
+            "Die Wörter lauten FINDE, DAS und TOR."
         ]
     },
 
 
-    // DIE GROSSE STEINTÜR – STATION 07
+    // STATION 7
 
     {
         title: "Die große Steintür",
         category: "Station 07 · Das letzte Rätsel",
 
         description:
-            "Du hast sechs Höhleneingänge erkundet und ihre Geheimnisse entschlüsselt.\n\n" +
-            "Vor dir steht jetzt eine gewaltige Steintür. Die Inschriften aus den vorherigen Höhlen scheinen zusammen eine letzte Anweisung zu ergeben.\n\n" +
-            "Die Tür wartet. Was musst du tun?",
+            "Du hast sechs Höhleneingänge erkundet. Auf deinem Weg hast du eine Nachricht, eine Zahlenfolge, einen unterirdischen Begriff, einen Schlüsselbesitzer, ein Funksignal und eine Anweisung gefunden.\n\n" +
+            "Vor dir steht die gewaltige Steintür.\n\n" +
+            "Du hast den Schlüssel. Du kennst das Ziel. Du musst jetzt nur noch herausfinden, was du tun sollst.",
 
         content:
-            "THE DOOR IS OPEN\n\n" +
-            "HOLD\n\n" +
-            "THE LAST DOOR\n\n" +
-            "Die erste Nachricht verrät den Zustand.\n" +
-            "Die sechste Nachricht nennt das Ziel.\n" +
+            "DER WEG IST OFFEN\n\n" +
+            "STOLLEN\n\n" +
+            "MIRA BESITZT DEN SCHLÜSSEL\n\n" +
+            "HALT\n\n" +
+            "FINDE DAS TOR\n\n" +
             "Was ist die letzte Anweisung?",
 
         answers: [
-            "OPEN THE LAST DOOR"
+            "ÖFFNE DAS TOR",
+            "OEFFNE DAS TOR"
         ],
 
         hints: [
-            "Die erste Nachricht verrät dir etwas über den Zustand der Tür.",
-            "Die sechste Station nennt dir das letzte Tor. Verbinde die Hinweise.",
-            "Die gesuchte Anweisung lautet OPEN THE LAST DOOR."
+            "Du brauchst keine neue Verschlüsselung. Die bisherigen Rätsel geben dir die Informationen.",
+            "Du hast einen Schlüssel, ein Tor und die Anweisung, das Tor zu finden.",
+            "Die letzte Anweisung lautet: ÖFFNE DAS TOR."
         ]
     }
 
@@ -216,7 +218,6 @@ const riddles = [
 
 /* ==========================================
    2. GESCHENK
-   HIER SPÄTER DEINEN TEXT EINTRAGEN
 ========================================== */
 
 const giftSettings = {
@@ -234,7 +235,53 @@ const giftSettings = {
 
 
 /* ==========================================
-   3. HTML-ELEMENTE
+   3. MORSEALPHABET
+========================================== */
+
+const morseAlphabet = {
+
+    "A": ".-",
+    "B": "-...",
+    "C": "-.-.",
+    "D": "-..",
+    "E": ".",
+    "F": "..-.",
+    "G": "--.",
+    "H": "....",
+    "I": "..",
+    "J": ".---",
+    "K": "-.-",
+    "L": ".-..",
+    "M": "--",
+    "N": "-.",
+    "O": "---",
+    "P": ".--.",
+    "Q": "--.-",
+    "R": ".-.",
+    "S": "...",
+    "T": "-",
+    "U": "..-",
+    "V": "...-",
+    "W": ".--",
+    "X": "-..-",
+    "Y": "-.--",
+    "Z": "--..",
+
+    "0": "-----",
+    "1": ".----",
+    "2": "..---",
+    "3": "...--",
+    "4": "....-",
+    "5": ".....",
+    "6": "-....",
+    "7": "--...",
+    "8": "---..",
+    "9": "----."
+};
+
+
+/* ==========================================
+   4. HTML-ELEMENTE
 ========================================== */
 
 const home = document.getElementById("home");
@@ -269,6 +316,14 @@ const progressFill = document.getElementById("progressFill");
 const mapProgressText =
     document.getElementById("mapProgressText");
 
+const morsePanel = document.getElementById("morsePanel");
+const morseTable = document.getElementById("morseTable");
+
+const notesInput = document.getElementById("notesInput");
+const notesStatus = document.getElementById("notesStatus");
+const clearNotesButton =
+    document.getElementById("clearNotesButton");
+
 const giftMessage = document.getElementById("giftMessage");
 const giftTitle = document.getElementById("giftTitle");
 const giftText = document.getElementById("giftText");
@@ -280,25 +335,20 @@ const resetButton = document.getElementById("resetButton");
 
 
 /* ==========================================
-   4. SPIELSTAND
+   5. SPIELSTAND
 ========================================== */
 
-// Anzahl der bereits gelösten Stationen.
-// 0 = noch nichts gelöst.
-// 6 = alle Höhleneingänge gelöst.
-// 7 = auch die große Steintür gelöst.
-
-const SAVE_KEY = "lostMineProgress_v3";
+const SAVE_KEY = "lostMineProgress_v4";
+const NOTES_KEY = "lostMineNotes_v4";
 
 let unlockedLevel = 0;
 let currentLevel = 0;
 let usedHints = 0;
-
 let answerLocked = false;
 
 
 /* ==========================================
-   5. SPIELSTAND LADEN UND SPEICHERN
+   6. SPIELSTAND LADEN UND SPEICHERN
 ========================================== */
 
 function loadProgress() {
@@ -354,11 +404,101 @@ function saveProgress() {
 
 }
 
+
 loadProgress();
 
 
 /* ==========================================
-   6. BILDSCHIRMWECHSEL
+   7. NOTIZEN
+========================================== */
+
+function loadNotes() {
+
+    try {
+
+        const saved = localStorage.getItem(NOTES_KEY);
+
+        if (saved === null) {
+            return {};
+        }
+
+        const notes = JSON.parse(saved);
+
+        if (
+            notes &&
+            typeof notes === "object" &&
+            !Array.isArray(notes)
+        ) {
+
+            return notes;
+
+        }
+
+        return {};
+
+    } catch (error) {
+
+        return {};
+
+    }
+
+}
+
+
+let notesData = loadNotes();
+
+
+function saveNotes() {
+
+    try {
+
+        localStorage.setItem(
+            NOTES_KEY,
+            JSON.stringify(notesData)
+        );
+
+        notesStatus.textContent = "Notizen gespeichert.";
+
+    } catch (error) {
+
+        notesStatus.textContent =
+            "Notizen konnten nicht gespeichert werden.";
+
+    }
+
+}
+
+
+notesInput.addEventListener("input", () => {
+
+    notesData[currentLevel] = notesInput.value;
+
+    saveNotes();
+
+});
+
+
+clearNotesButton.addEventListener("click", () => {
+
+    const confirmed = confirm(
+        "Möchtest du die Notizen dieser Station löschen?"
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    notesData[currentLevel] = "";
+
+    notesInput.value = "";
+
+    saveNotes();
+
+});
+
+
+/* ==========================================
+   8. BILDSCHIRMWECHSEL
 ========================================== */
 
 function showScreen(screen) {
@@ -385,7 +525,7 @@ function showScreen(screen) {
 
 
 /* ==========================================
-   7. STARTSEITE
+   9. STARTSEITE
 ========================================== */
 
 startButton.addEventListener("click", () => {
@@ -396,14 +536,14 @@ startButton.addEventListener("click", () => {
 
 
 /* ==========================================
-   8. HÖHLENEINGÄNGE ANZEIGEN
+   10. HÖHLENEINGÄNGE
 ========================================== */
 
 function showMap() {
 
-    showScreen(mapScreen);
-
     renderMap();
+
+    showScreen(mapScreen);
 
 }
 
@@ -412,13 +552,11 @@ function renderMap() {
 
     stationList.replaceChildren();
 
-    const completed = unlockedLevel;
-
     mapProgressText.textContent =
-        `${completed} / ${riddles.length}`;
+        `${unlockedLevel} / ${riddles.length}`;
 
     progressFill.style.width =
-        `${completed / riddles.length * 100}%`;
+        `${unlockedLevel / riddles.length * 100}%`;
 
 
     riddles.forEach((riddle, index) => {
@@ -507,7 +645,38 @@ function renderMap() {
 
 
 /* ==========================================
-   9. RÄTSEL ÖFFNEN
+   11. MORSETAFEL
+========================================== */
+
+function renderMorseTable() {
+
+    morseTable.replaceChildren();
+
+    Object.entries(morseAlphabet).forEach(([letter, code]) => {
+
+        const cell = document.createElement("div");
+        cell.className = "morse-cell";
+
+        const letterElement = document.createElement("strong");
+        letterElement.textContent = letter;
+
+        const codeElement = document.createElement("span");
+        codeElement.textContent = code;
+
+        cell.append(
+            letterElement,
+            codeElement
+        );
+
+        morseTable.appendChild(cell);
+
+    });
+
+}
+
+
+/* ==========================================
+   12. RÄTSEL ÖFFNEN
 ========================================== */
 
 function openRiddle(index) {
@@ -527,6 +696,9 @@ function openRiddle(index) {
     answerLocked = false;
 
     const riddle = riddles[currentLevel];
+
+
+    // Bildschirm wechseln
 
     showScreen(riddleScreen);
 
@@ -550,10 +722,9 @@ function openRiddle(index) {
         riddle.content;
 
 
-    // Eingabefeld zurücksetzen
+    // Eingabefeld zurücksetzen und freigeben
 
     answerInput.value = "";
-
     answerInput.disabled = false;
 
     feedback.textContent = "";
@@ -576,13 +747,39 @@ function openRiddle(index) {
     hintButton.textContent = "HINWEIS ANZEIGEN";
 
 
+    // Morse-Tafel nur bei Station 5 anzeigen
+
+    if (index === 4) {
+
+        morsePanel.classList.remove("hidden");
+
+        renderMorseTable();
+
+    } else {
+
+        morsePanel.classList.add("hidden");
+
+    }
+
+
+    // Notizen dieser Station laden
+
+    notesInput.value =
+        notesData[currentLevel] || "";
+
+    notesStatus.textContent =
+        "Notizen werden gespeichert.";
+
+
+    // Eingabe aktivieren
+
     answerInput.focus();
 
 }
 
 
 /* ==========================================
-   10. ANTWORTEN NORMALISIEREN
+   13. ANTWORTEN NORMALISIEREN
 ========================================== */
 
 function normalizeAnswer(value) {
@@ -597,14 +794,16 @@ function normalizeAnswer(value) {
 
 
 /* ==========================================
-   11. ANTWORT ÜBERPRÜFEN
+   14. ANTWORT ÜBERPRÜFEN
 ========================================== */
 
 function checkAnswer() {
 
-    // Verhindert mehrfaches Abschicken.
-
     if (answerLocked) {
+        return;
+    }
+
+    if (checkButton.disabled) {
         return;
     }
 
@@ -644,7 +843,7 @@ function checkAnswer() {
         feedback.style.color = "var(--success)";
 
 
-        // Nur den tatsächlich erreichten Fortschritt speichern.
+        // Fortschritt nur erhöhen, niemals zurücksetzen.
 
         unlockedLevel = Math.max(
             unlockedLevel,
@@ -654,13 +853,15 @@ function checkAnswer() {
         saveProgress();
 
 
-        // Eingabe und Button während des Wechsels sperren.
+        // Antwort während des Übergangs sperren.
 
         answerInput.disabled = true;
         checkButton.disabled = true;
 
 
-        setTimeout(() => {
+        // Kurzer Übergang, anschließend Karte anzeigen.
+
+        window.setTimeout(() => {
 
             if (unlockedLevel === riddles.length) {
 
@@ -672,7 +873,7 @@ function checkAnswer() {
 
             }
 
-        }, 1100);
+        }, 900);
 
 
     } else {
@@ -687,6 +888,7 @@ function checkAnswer() {
     }
 
 }
+
 
 checkButton.addEventListener("click", checkAnswer);
 
@@ -705,7 +907,7 @@ answerInput.addEventListener("keydown", event => {
 
 
 /* ==========================================
-   12. HINWEISSYSTEM
+   15. HINWEISSYSTEM
 ========================================== */
 
 hintButton.addEventListener("click", () => {
@@ -756,7 +958,7 @@ hintButton.addEventListener("click", () => {
 
 
 /* ==========================================
-   13. ZURÜCK ZU DEN HÖHLENEINGÄNGEN
+   16. ZURÜCK ZU DEN HÖHLENEINGÄNGEN
 ========================================== */
 
 mapButton.addEventListener("click", () => {
@@ -767,7 +969,7 @@ mapButton.addEventListener("click", () => {
 
 
 /* ==========================================
-   14. FINALE
+   17. FINALE
 ========================================== */
 
 function showFinal() {
@@ -795,7 +997,7 @@ function showFinal() {
 
 
 /* ==========================================
-   15. GESCHENK ENTHÜLLEN
+   18. GESCHENK ENTHÜLLEN
 ========================================== */
 
 revealButton.addEventListener("click", () => {
@@ -808,7 +1010,7 @@ revealButton.addEventListener("click", () => {
 
 
 /* ==========================================
-   16. EXPEDITION ZURÜCKSETZEN
+   19. EXPEDITION ZURÜCKSETZEN
 ========================================== */
 
 resetButton.addEventListener("click", () => {
@@ -827,10 +1029,13 @@ resetButton.addEventListener("click", () => {
     usedHints = 0;
     answerLocked = false;
 
+    notesData = {};
+
 
     try {
 
         localStorage.removeItem(SAVE_KEY);
+        localStorage.removeItem(NOTES_KEY);
 
     } catch (error) {
 
